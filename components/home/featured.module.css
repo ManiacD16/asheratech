@@ -246,7 +246,8 @@
 .filler {
   justify-content: flex-end;
   gap: 10px;
-  background: var(--color-ink);
+  background: var(--metal-surface);
+  background-color: var(--metal-base);
   color: var(--color-paper);
 }
 

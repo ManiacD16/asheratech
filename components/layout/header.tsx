@@ -7,7 +7,7 @@ import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { siteConfig } from '@/data/site';
 import { cn } from '@/lib/utils';
 import { useSurfaceTone } from '@/hooks/use-surface-tone';
-import { Logo } from '@/components/layout/logo';
+import { LogoMark } from '@/components/layout/logo';
 import styles from '@/components/layout/header.module.css';
 
 const primaryLinks = [
@@ -16,7 +16,23 @@ const primaryLinks = [
   { label: 'Contact', href: '/contact' },
 ];
 
+/** Links shown in the top bar on wide screens (Contact becomes the button). */
+const barLinks = [{ label: 'Home', href: '/' }, ...siteConfig.navigation];
+
 const sheets = ['cyan', 'azure', 'royal', 'paper'] as const;
+
+/** Moves the glass glint to the pointer. */
+function glint(event: React.PointerEvent<HTMLElement>) {
+  const rect = event.currentTarget.getBoundingClientRect();
+  event.currentTarget.style.setProperty(
+    '--gx',
+    `${event.clientX - rect.left}px`,
+  );
+  event.currentTarget.style.setProperty(
+    '--gy',
+    `${event.clientY - rect.top}px`,
+  );
+}
 const curtain = [0.76, 0, 0.24, 1] as const;
 
 export function Header() {
@@ -27,8 +43,25 @@ export function Header() {
   const menuButtonRef = useRef<HTMLButtonElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
   const tone = useSurfaceTone(headerRef);
+  const [hovered, setHovered] = useState<string | null>(null);
 
   useEffect(() => setOpen(false), [pathname]);
+
+  // The sheet menu only exists below the bar breakpoint; close it if the
+  // window grows past it.
+  useEffect(() => {
+    const query = window.matchMedia('(min-width: 900px)');
+    const close = () => {
+      if (query.matches) setOpen(false);
+    };
+    query.addEventListener('change', close);
+    return () => query.removeEventListener('change', close);
+  }, []);
+
+  const isActive = (href: string) =>
+    href === '/'
+      ? pathname === '/'
+      : pathname === href || pathname.startsWith(`${href}/`);
 
   useEffect(() => {
     if (!open) return;
@@ -95,7 +128,85 @@ export function Header() {
           (tone === 'light' || open) && styles.onLight,
         )}
       >
-        <Logo markOnly className={styles.logoLink} />
+        <Link
+          href="/"
+          className={cn(styles.glass, styles.brand)}
+          aria-label={`${siteConfig.name} home`}
+          onPointerMove={glint}
+        >
+          <LogoMark priority className={styles.brandMark} />
+          <span className={styles.brandText} aria-hidden="true">
+            <span className={styles.brandName}>{siteConfig.name}</span>
+            <span className={styles.brandTag}>Legacy into innovation</span>
+          </span>
+        </Link>
+
+        <nav
+          aria-label="Primary"
+          className={cn(styles.glass, styles.bar)}
+          onPointerMove={glint}
+          onPointerLeave={() => setHovered(null)}
+        >
+          <ul className={styles.barList}>
+            {barLinks.map((item) => {
+              const active = isActive(item.href);
+              const lit = hovered ? hovered === item.href : active;
+              return (
+                <li key={item.href}>
+                  <Link
+                    href={item.href}
+                    aria-current={active ? 'page' : undefined}
+                    className={cn(styles.barLink, active && styles.barActive)}
+                    onPointerEnter={() => setHovered(item.href)}
+                    onFocus={() => setHovered(item.href)}
+                    onBlur={() => setHovered(null)}
+                  >
+                    {lit && (
+                      <motion.span
+                        layoutId="bar-highlight"
+                        className={styles.barHighlight}
+                        transition={{
+                          type: 'spring',
+                          stiffness: 420,
+                          damping: 36,
+                        }}
+                      />
+                    )}
+                    {/* Two stacked copies roll up on hover. */}
+                    <span className={styles.barRoll}>
+                      <span>{item.label}</span>
+                      <span aria-hidden="true">{item.label}</span>
+                    </span>
+                    {active && (
+                      <span className={styles.barDot} aria-hidden="true" />
+                    )}
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+          <Link
+            href="/contact"
+            aria-current={isActive('/contact') ? 'page' : undefined}
+            className={cn(styles.barCta, 'metal-shine')}
+            data-cursor="Start"
+          >
+            <span>Start a project</span>
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 24 10"
+              className={styles.barArrow}
+            >
+              <path
+                d="M0 5h22M18 1l4 4-4 4"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.4"
+              />
+            </svg>
+          </Link>
+        </nav>
+
         <button
           ref={menuButtonRef}
           type="button"
@@ -172,7 +283,10 @@ export function Header() {
                   closed: { opacity: 0, transition: { duration: 0.18 } },
                   open: {
                     opacity: 1,
-                    transition: { duration: 0.3, delay: reduceMotion ? 0 : 0.36 },
+                    transition: {
+                      duration: 0.3,
+                      delay: reduceMotion ? 0 : 0.36,
+                    },
                   },
                 }}
               >
@@ -196,11 +310,7 @@ export function Header() {
                 <nav aria-label="Primary" className={styles.navPrimary}>
                   <ul className={styles.navPrimaryLinks}>
                     {primaryLinks.map((item, index) => {
-                      const active =
-                        item.href === '/'
-                          ? pathname === '/'
-                          : pathname === item.href ||
-                            pathname.startsWith(`${item.href}/`);
+                      const active = isActive(item.href);
                       return (
                         <li key={item.href} className={styles.navClip}>
                           <motion.span

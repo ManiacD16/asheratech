@@ -14,7 +14,8 @@ export default function OpenGraphImage() {
         display: 'flex',
         position: 'relative',
         overflow: 'hidden',
-        background: '#0f0b4d',
+        background:
+          'linear-gradient(180deg, #2343c9 0%, #141a8f 22%, #0d0b5a 48%, #070535 72%, #13278f 100%)',
         color: '#ffffff',
         padding: '72px 76px',
         fontFamily: 'sans-serif',

@@ -146,7 +146,8 @@
 .chipFill {
   position: absolute;
   inset: -1px;
-  background: var(--color-ink);
+  background: var(--metal-surface);
+  background-color: var(--metal-base);
 }
 
 .chipLabel,
@@ -217,7 +218,8 @@
 
 .toggleActive,
 .toggleActive:hover {
-  background: var(--color-ink);
+  background: var(--metal-surface);
+  background-color: var(--metal-base);
   color: var(--color-paper);
 }
 
@@ -308,7 +310,8 @@
   height: 1px;
   align-items: center;
   transform-origin: left center;
-  background: var(--color-ink);
+  background: var(--metal-surface);
+  background-color: var(--metal-base);
   color: var(--color-azure);
 }
 
@@ -420,7 +423,8 @@
   top: 12px;
   left: 12px;
   padding: 5px 9px;
-  background: var(--color-ink);
+  background: var(--metal-surface);
+  background-color: var(--metal-base);
   color: var(--color-cyan);
   font-size: 0.68rem;
   letter-spacing: 0.14em;
@@ -456,7 +460,8 @@
   position: relative;
   aspect-ratio: 3 / 2;
   overflow: hidden;
-  background: var(--color-ink);
+  background: var(--metal-surface);
+  background-color: var(--metal-base);
   opacity: 0.55;
   outline-offset: 2px;
   transition: opacity var(--duration-base) ease;
@@ -614,7 +619,8 @@
   overflow: hidden;
   margin: var(--space-xl) calc(var(--section-padding-inline) * -1) 0;
   padding: var(--space-2xl) var(--section-padding-inline);
-  background: var(--color-ink);
+  background: var(--metal-surface);
+  background-color: var(--metal-base);
   color: var(--color-paper);
 }
 
@@ -704,7 +710,7 @@
 
 .chapterFeatured .mask,
 .chapterFeatured .thumb {
-  background: var(--color-night);
+  background: var(--metal-base);
 }
 
 .chapterFeatured .badge {
@@ -814,7 +820,8 @@
   position: absolute;
   inset: 0 calc(var(--section-padding-inline) * -1);
   z-index: -1;
-  background: var(--color-ink);
+  background: var(--metal-surface);
+  background-color: var(--metal-base);
   clip-path: inset(0 100% 0 0);
   transition: clip-path 0.55s var(--ease-out);
 }
@@ -901,7 +908,8 @@
   width: clamp(240px, 22vw, 360px);
   aspect-ratio: 3 / 2;
   overflow: hidden;
-  background: var(--color-ink);
+  background: var(--metal-surface);
+  background-color: var(--metal-base);
   box-shadow: 0 30px 60px -30px rgba(7, 5, 38, 0.6);
 }
 

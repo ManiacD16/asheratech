@@ -21,6 +21,7 @@ import {
   type PortfolioCategory,
 } from '@/data/portfolio';
 import { DisplayTitle } from '@/components/motion/display-title';
+import { LiquidMetal } from '@/components/motion/liquid-metal';
 import { BlockchainNetworkBackground } from '@/components/sections/blockchain-network-background';
 import { cn } from '@/lib/utils';
 import styles from '@/components/portfolio/portfolio-showcase.module.css';
@@ -233,6 +234,7 @@ function Chapter({
     >
       {featured && (
         <>
+          <LiquidMetal />
           <BlockchainNetworkBackground className={styles.network} />
           <span className={styles.glow} aria-hidden="true" />
           <motion.p

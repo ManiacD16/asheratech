@@ -1,12 +1,16 @@
 .portal {
   position: relative;
   height: 320svh;
-  background: var(--color-ink);
+  background: var(--metal-base);
 }
 
 .stage {
   position: sticky;
   top: 0;
+  /* The metallic surface lives on the pinned stage, not the tall section,
+     so it stays still behind the card while the page scrolls. */
+  background: var(--metal-surface);
+  background-color: var(--metal-base);
   display: grid;
   height: 100svh;
   place-items: center;

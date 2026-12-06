@@ -1,6 +1,6 @@
 'use client';
 
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { gsap, prefersReducedMotion } from '@/lib/gsap';
 import { useIsomorphicLayoutEffect } from '@/hooks/use-isomorphic-layout-effect';
@@ -108,20 +108,37 @@ const cards: DeckCard[] = [
   },
 ];
 
+/** Wide screens get the pinned table; phones get a plain card grid. */
+const DESKTOP = '(min-width: 768px)';
+
 /**
  * A pinned table: an outlined word sits behind while cards are dealt onto it
- * as the visitor scrolls. Every card can be picked up and moved.
+ * as the visitor scrolls. Every card can be picked up and moved with a mouse.
+ * On phones the cards sit in a two-column grid and scroll normally.
  */
 export function Deck() {
   const root = useRef<HTMLElement>(null);
   const stage = useRef<HTMLDivElement>(null);
   const reduceMotion = useReducedMotion();
   const [order, setOrder] = useState<number[]>(() => cards.map((_, i) => i));
+  // Dragging only with a mouse, so touch swipes over a card still scroll.
+  const [canDrag, setCanDrag] = useState(false);
+
+  useEffect(() => {
+    const query = window.matchMedia(`(pointer: fine) and ${DESKTOP}`);
+    const update = () => setCanDrag(query.matches);
+    update();
+    query.addEventListener('change', update);
+    return () => query.removeEventListener('change', update);
+  }, []);
 
   useIsomorphicLayoutEffect(() => {
     if (!root.current || prefersReducedMotion()) return;
 
-    const context = gsap.context(() => {
+    const media = gsap.matchMedia(root.current);
+
+    // Wide screens: deal the cards onto the pinned table as the page scrolls.
+    media.add(DESKTOP, () => {
       const slots = gsap.utils.toArray<HTMLElement>('[data-deck-slot]');
       const timeline = gsap.timeline({
         defaults: { ease: 'power3.out' },
@@ -163,9 +180,35 @@ export function Deck() {
           },
         },
       );
-    }, root);
+    });
 
-    return () => context.revert();
+    return () => media.revert();
+  }, []);
+
+  // Phones: the grid is plain CSS. Each card is marked once it scrolls into
+  // view and CSS rises it into place, so nothing depends on the wide-screen
+  // timeline (which may have run before the window was narrowed).
+  useEffect(() => {
+    const section = root.current;
+    if (!section || prefersReducedMotion()) return;
+    section.dataset.reveal = '';
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          (entry.target as HTMLElement).dataset.shown = '';
+          observer.unobserve(entry.target);
+        });
+      },
+      { rootMargin: '0px 0px -8% 0px' },
+    );
+    section
+      .querySelectorAll<HTMLElement>('[data-deck-slot]')
+      .forEach((slot) => observer.observe(slot));
+    return () => {
+      observer.disconnect();
+      delete section.dataset.reveal;
+    };
   }, []);
 
   const raise = (index: number) =>
@@ -204,19 +247,19 @@ export function Deck() {
               }
             >
               <motion.div
-                drag={!reduceMotion}
+                drag={canDrag && !reduceMotion}
                 dragConstraints={stage}
                 dragElastic={0.18}
                 dragTransition={{ power: 0.18, timeConstant: 220 }}
                 whileDrag={{ scale: 1.06, rotate: 2, cursor: 'grabbing' }}
-                whileHover={reduceMotion ? undefined : { y: -6 }}
+                whileHover={reduceMotion || !canDrag ? undefined : { y: -6 }}
                 onPointerDown={() => raise(index)}
                 className={cn(
                   styles.card,
                   'notched',
                   card.accent && styles.cardAccent,
                 )}
-                data-cursor="Drag"
+                data-cursor={canDrag ? 'Drag' : undefined}
               >
                 <span className={cn(styles.cardInner, 'notched')}>
                   <span className={styles.label}>{card.label}</span>
@@ -229,7 +272,9 @@ export function Deck() {
           ))}
         </ul>
 
-        <p className={styles.hint}>Pick up a card and move it around the table.</p>
+        <p className={styles.hint}>
+          Pick up a card and move it around the table.
+        </p>
       </div>
     </section>
   );

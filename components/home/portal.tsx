@@ -3,6 +3,7 @@
 import { useRef } from 'react';
 import { gsap, prefersReducedMotion } from '@/lib/gsap';
 import { useIsomorphicLayoutEffect } from '@/hooks/use-isomorphic-layout-effect';
+import { LiquidMetal } from '@/components/motion/liquid-metal';
 import styles from '@/components/home/portal.module.css';
 
 const COPY =
@@ -29,7 +30,8 @@ export function Portal() {
         const width = card.offsetWidth - border * 2;
         const height = card.offsetHeight - border * 2;
         return (
-          Math.max(window.innerWidth / width, window.innerHeight / height) * 1.08
+          Math.max(window.innerWidth / width, window.innerHeight / height) *
+          1.08
         );
       };
 
@@ -46,7 +48,11 @@ export function Portal() {
             invalidateOnRefresh: true,
           },
         })
-        .to(words, { opacity: 1, duration: 0.26, stagger: 0.26 / words.length }, 0)
+        .to(
+          words,
+          { opacity: 1, duration: 0.26, stagger: 0.26 / words.length },
+          0,
+        )
         .to(
           words,
           { opacity: 0, duration: 0.14, stagger: 0.14 / words.length },
@@ -59,7 +65,11 @@ export function Portal() {
         )
         .to('[data-portal-cue]', { color: '#0f0b4d', duration: 0.08 }, 0.74)
         .to('[data-portal-cue]', { opacity: 0, duration: 0.06 }, 0.9)
-        .set(root.current, { backgroundColor: '#f6faff' }, 0.93)
+        .set(
+          [root.current, '[data-portal-stage]'],
+          { backgroundColor: '#f6faff', backgroundImage: 'none' },
+          0.93,
+        )
         .to({}, { duration: 0.06 }, 0.94);
     }, root);
 
@@ -68,7 +78,8 @@ export function Portal() {
 
   return (
     <section ref={root} className={styles.portal} aria-label="What we build">
-      <div className={styles.stage}>
+      <div className={styles.stage} data-portal-stage>
+        <LiquidMetal />
         <div ref={frame} className={`${styles.frame} notched`}>
           <div className={`${styles.sheet} notched`}>
             <p className={styles.text}>

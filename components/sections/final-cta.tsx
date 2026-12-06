@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { siteConfig } from '@/data/site';
 import { LogoMark } from '@/components/layout/logo';
 import { Reveal } from '@/components/motion/reveal';
+import { LiquidMetal } from '@/components/motion/liquid-metal';
 
 /**
  * Closing invitation shown at the end of inner pages: an ink panel with
@@ -22,11 +23,12 @@ export function FinalCta() {
           <Link
             href="/contact"
             data-cursor="Start"
-            className="notched group relative grid gap-10 overflow-hidden bg-ink px-6 py-12 text-paper md:px-14 md:py-16 lg:grid-cols-[1.15fr_0.85fr] lg:items-center lg:px-20 lg:py-20"
+            className="notched metal group relative grid gap-10 overflow-hidden px-6 py-12 text-paper md:px-14 md:py-16 lg:grid-cols-[1.15fr_0.85fr] lg:items-center lg:px-20 lg:py-20"
             style={
               { '--notch': '22px', '--notch-out': '3px' } as React.CSSProperties
             }
           >
+            <LiquidMetal />
             <span
               aria-hidden="true"
               className="pointer-events-none absolute inset-[9px] border border-cyan/40"
@@ -45,7 +47,11 @@ export function FinalCta() {
               </p>
               <span className="mt-9 inline-flex min-h-[3.25rem] items-center gap-4 border-b border-paper/30 pb-1 text-base transition-colors duration-300 group-hover:border-cyan group-hover:text-cyan">
                 Start a project
-                <svg aria-hidden="true" viewBox="0 0 24 10" className="w-6 transition-transform duration-700 ease-[cubic-bezier(.16,1,.3,1)] group-hover:translate-x-1.5">
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 24 10"
+                  className="w-6 transition-transform duration-700 ease-[cubic-bezier(.16,1,.3,1)] group-hover:translate-x-1.5"
+                >
                   <path
                     d="M0 5h22M18 1l4 4-4 4"
                     fill="none"
@@ -55,8 +61,7 @@ export function FinalCta() {
                 </svg>
               </span>
               <p className="mt-8 text-sm text-paper/55">
-                Typical response within two business days ·{' '}
-                {siteConfig.email}
+                Typical response within two business days · {siteConfig.email}
               </p>
             </div>
 

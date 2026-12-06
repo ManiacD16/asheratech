@@ -7,6 +7,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { Check } from 'lucide-react';
 import { processSteps } from '@/data/site';
 import { Container } from '@/components/ui/container';
+import { LiquidMetal } from '@/components/motion/liquid-metal';
 import { ProcessSignal } from '@/components/sections/process-signal';
 
 if (typeof window !== 'undefined') gsap.registerPlugin(ScrollTrigger);
@@ -63,8 +64,9 @@ export function Process() {
     <section
       data-chapter="Process"
       ref={root}
-      className="section-shell relative overflow-hidden bg-navy-950 text-white"
+      className="section-shell metal relative overflow-hidden text-white"
     >
+      <LiquidMetal />
       <div className="noise" />
       <span className="absolute -right-32 top-20 h-80 w-80 rounded-full bg-accent/10 blur-[100px]" />
       <span
@@ -90,8 +92,9 @@ export function Process() {
             </div>
 
             <p className="max-w-2xl text-base leading-8 text-white/[0.58] md:text-lg lg:mt-7">
-              Four connected phases keep product, experience and engineering decisions
-              moving together from the first brief through real-world scale.
+              Four connected phases keep product, experience and engineering
+              decisions moving together from the first brief through real-world
+              scale.
             </p>
           </div>
         </div>

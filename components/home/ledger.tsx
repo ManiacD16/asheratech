@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { insights } from '@/data/insights';
 import { processSteps } from '@/data/site';
 import { DrawLines } from '@/components/home/draw-lines';
+import { LiquidMetal } from '@/components/motion/liquid-metal';
 import styles from '@/components/home/ledger.module.css';
 
 const dateFormat = new Intl.DateTimeFormat('en-GB', {
@@ -24,6 +25,7 @@ export function Ledger() {
         {/* How an engagement runs -------------------------------------- */}
         <div className={`${styles.frame} notched`}>
           <div className={`${styles.frameInner} notched`}>
+            <LiquidMetal />
             <div className={styles.frameLead}>
               <h2 data-plain className={styles.frameTitle}>
                 One engagement, four moves

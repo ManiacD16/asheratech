@@ -1,7 +1,7 @@
 export default function Loading() {
   return (
     <div
-      className="fixed inset-0 z-[95] flex min-h-screen items-center justify-center overflow-hidden bg-navy-950 text-white"
+      className="fixed inset-0 z-[95] flex min-h-screen items-center justify-center overflow-hidden metal text-white"
       role="status"
       aria-label="Loading page"
     >

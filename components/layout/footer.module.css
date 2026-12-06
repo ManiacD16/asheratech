@@ -3,7 +3,8 @@
   overflow: hidden;
   padding: var(--section-padding-block) var(--section-padding-inline)
     var(--space-m);
-  background: var(--color-ink);
+  background: var(--metal-surface);
+  background-color: var(--metal-base);
   color: var(--color-paper);
 }
 

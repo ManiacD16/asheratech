@@ -6,6 +6,7 @@ import {
   type PortfolioCategory,
 } from '@/data/portfolio';
 import { DisplayTitle } from '@/components/motion/display-title';
+import { LiquidMetal } from '@/components/motion/liquid-metal';
 import { cn } from '@/lib/utils';
 import styles from '@/components/home/featured.module.css';
 
@@ -141,6 +142,7 @@ export function Featured() {
           />
         ))}
         <Link href="/contact" className={styles.filler} data-cursor="Start">
+          <LiquidMetal />
           <span className="diamond" aria-hidden="true" />
           <span className={styles.fillerTitle}>
             Have a complex product to build?

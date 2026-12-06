@@ -11,6 +11,7 @@ import { FinalCta } from '@/components/sections/final-cta';
 import { ProductDirectionSystem } from '@/components/sections/product-direction-system';
 import { WorkingRelationshipSystem } from '@/components/sections/working-relationship-system';
 import { TrustEnvironmentMap } from '@/components/sections/trust-environment-map';
+import { LiquidMetal } from '@/components/motion/liquid-metal';
 
 export const metadata: Metadata = createMetadata({
   title: 'About',
@@ -88,23 +89,23 @@ export default function AboutPage() {
               <div>
                 <div className="space-y-6 text-lg leading-9 text-muted">
                   <p>
-                    Complex products rarely fail because a team cannot write code.
-                    They fail because the opportunity stays vague, decisions become
-                    disconnected and technical weight grows faster than shared
-                    understanding.
+                    Complex products rarely fail because a team cannot write
+                    code. They fail because the opportunity stays vague,
+                    decisions become disconnected and technical weight grows
+                    faster than shared understanding.
                   </p>
 
                   <p>
-                    Asheraatech brings strategy, experience and engineering into one
-                    conversation. That creates tighter feedback loops, fewer handoff
-                    gaps and a clearer relationship between what users need, what the
-                    business values and what the system must do.
+                    Asheraatech brings strategy, experience and engineering into
+                    one conversation. That creates tighter feedback loops, fewer
+                    handoff gaps and a clearer relationship between what users
+                    need, what the business values and what the system must do.
                   </p>
 
                   <p>
-                    We are especially useful in fintech, digital assets, mobile and
-                    enterprise environments where trust, access, transaction state
-                    and operational clarity cannot be left to chance.
+                    We are especially useful in fintech, digital assets, mobile
+                    and enterprise environments where trust, access, transaction
+                    state and operational clarity cannot be left to chance.
                   </p>
                 </div>
 
@@ -118,8 +119,9 @@ export default function AboutPage() {
       </section>
       <section
         data-chapter="Disciplines"
-        className="section-shell bg-navy-950 text-white"
+        className="section-shell metal text-white"
       >
+        <LiquidMetal />
         <div className="noise" />
         <Container className="relative">
           <Reveal>
@@ -150,7 +152,7 @@ export default function AboutPage() {
           <div className="mt-12 grid gap-px overflow-hidden rounded-none border border-white/10 bg-white/10 md:grid-cols-2 lg:mt-16 lg:grid-cols-4">
             {uniqueDisciplines.map((discipline, index) => (
               <Reveal key={discipline} delay={index * 0.06}>
-                <div className="kinetic-rule group min-h-[250px] bg-navy-950 p-7 transition duration-700 hover:bg-white/[0.055] md:p-8">
+                <div className="kinetic-rule group min-h-[250px] bg-navy-950/40 p-7 transition duration-700 hover:bg-white/[0.055] md:p-8">
                   <span className="text-xs font-semibold text-signal">
                     0{index + 1}
                   </span>

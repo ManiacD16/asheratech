@@ -19,7 +19,7 @@ const variants = {
     'premium-button premium-button--accent bg-accent text-accent-foreground',
   secondary:
     'premium-button border border-border bg-card text-foreground hover:border-foreground/30',
-  dark: 'premium-button bg-navy-900 text-white dark:bg-white dark:text-navy-950',
+  dark: 'premium-button metal text-white dark:[background:#ffffff] dark:text-navy-950',
   text: 'px-0 text-foreground hover:text-accentText',
 };
 

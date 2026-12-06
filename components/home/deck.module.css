@@ -55,7 +55,9 @@
   margin: calc(clamp(132px, 13.6vw, 212px) * -0.64) 0 0
     calc(clamp(132px, 13.6vw, 212px) * -0.5);
   transform: rotate(var(--tilt));
-  filter: drop-shadow(0 16px 20px color-mix(in srgb, var(--color-ink) 15%, transparent));
+  filter: drop-shadow(
+    0 16px 20px color-mix(in srgb, var(--color-ink) 15%, transparent)
+  );
   will-change: transform;
 }
 
@@ -69,13 +71,19 @@
   --notch: 12px;
   aspect-ratio: 150 / 192;
   padding: 2px;
-  background: var(--color-ink);
+  background: var(--metal-surface);
+  background-color: var(--metal-base);
   cursor: grab;
   touch-action: none;
 }
 
 .cardAccent {
-  background: linear-gradient(150deg, var(--color-cyan), var(--color-azure) 45%, var(--color-royal));
+  background: linear-gradient(
+    150deg,
+    var(--color-cyan),
+    var(--color-azure) 45%,
+    var(--color-royal)
+  );
 }
 
 .cardInner {
@@ -151,37 +159,102 @@
   white-space: nowrap;
 }
 
+/* Phones: no pinned table. The word sits on top and the cards form a
+   two-column grid that scrolls with the page. */
 @media (max-width: 767px) {
+  .wrapper {
+    height: auto;
+  }
+
+  .sticky {
+    position: relative;
+    height: auto;
+    min-height: 0;
+    overflow: visible;
+    padding: var(--space-2xl) var(--section-padding-inline);
+  }
+
   .word {
-    padding-inline: 6vw;
+    position: relative;
+    inset: auto;
+    padding-inline: 0;
+    margin-bottom: var(--space-l);
   }
 
-  .slot {
-    top: var(--my);
-    left: var(--mx);
-    width: 29vw;
-    margin: calc(29vw * -0.64) 0 0 calc(29vw * -0.5);
+  .wordText {
+    font-size: 30vw;
   }
 
+  .cardsLayer {
+    position: relative;
+    inset: auto;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px 14px;
+  }
+
+  /* !important overrides any inline offsets left by the wide-screen
+     timeline if the window was narrowed after it ran. */
+  .slot,
   .slotLead {
-    width: 40vw;
-    margin: calc(40vw * -0.64) 0 0 calc(40vw * -0.5);
+    position: relative;
+    top: auto;
+    left: auto;
+    width: auto;
+    margin: 0;
+    opacity: 1 !important;
+    transform: rotate(calc(var(--tilt) * 0.5)) !important;
+    transition:
+      opacity 0.8s ease,
+      transform 0.9s var(--ease-out);
+  }
+
+  /* Rise in once scrolled into view (the script sets the attributes). */
+  .wrapper[data-reveal] .slot:not([data-shown]) {
+    opacity: 0 !important;
+    transform: translateY(44px) rotate(calc(var(--tilt) * 0.5)) !important;
+  }
+
+  .word :global([data-deck-word]) {
+    transform: none !important;
+  }
+
+  /* The lead card opens the grid as a wide card. */
+  .slotLead {
+    grid-column: 1 / -1;
+    order: -1;
+    width: 100%;
+    margin-bottom: 6px;
+  }
+
+  .card {
+    aspect-ratio: 150 / 176;
+    cursor: default;
+    touch-action: auto;
+  }
+
+  .slotLead .card {
+    aspect-ratio: 16 / 9;
   }
 
   .label {
-    font-size: 8.5px;
+    font-size: 10px;
   }
 
   .value {
-    font-size: 4.6vw;
+    font-size: clamp(20px, 6vw, 26px);
   }
 
   .slotLead .value {
-    font-size: 6.4vw;
+    font-size: clamp(28px, 9vw, 40px);
   }
 
   .note {
-    font-size: 2.5vw;
+    font-size: clamp(11px, 3.2vw, 13px);
+  }
+
+  .hint {
+    display: none;
   }
 }
 

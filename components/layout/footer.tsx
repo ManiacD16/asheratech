@@ -3,6 +3,7 @@ import { siteConfig } from '@/data/site';
 import { FooterArt } from '@/components/layout/footer-art';
 import { SplitReveal } from '@/components/motion/split-reveal';
 import styles from '@/components/layout/footer.module.css';
+import { LiquidMetal } from '@/components/motion/liquid-metal';
 
 const places = [
   {
@@ -31,6 +32,7 @@ const secondary = [
 export function Footer() {
   return (
     <footer className={styles.footer}>
+      <LiquidMetal />
       <FooterArt />
 
       <div className={styles.intro}>

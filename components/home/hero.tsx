@@ -7,6 +7,7 @@ import { useIsomorphicLayoutEffect } from '@/hooks/use-isomorphic-layout-effect'
 import { siteConfig } from '@/data/site';
 import { cn } from '@/lib/utils';
 import { FitText } from '@/components/motion/fit-text';
+import { LiquidMetal } from '@/components/motion/liquid-metal';
 import { LogoMark } from '@/components/layout/logo';
 import type { RibbonSceneState } from '@/components/home/ribbon-scene';
 import styles from '@/components/home/hero.module.css';
@@ -57,7 +58,11 @@ export function Hero() {
         invalidateOnRefresh: true,
       };
 
-      gsap.to(scene.current, { progress: 1, ease: 'none', scrollTrigger: scrub });
+      gsap.to(scene.current, {
+        progress: 1,
+        ease: 'none',
+        scrollTrigger: scrub,
+      });
       gsap.to('[data-hero-stage]', {
         y: () => travel() * 0.42,
         ease: 'none',
@@ -101,6 +106,7 @@ export function Hero() {
 
   return (
     <section ref={root} className={styles.hero} aria-label="Introduction">
+      <LiquidMetal />
       <p className={styles.tagline} data-hero-out>
         <span data-hero-fade className="inline-block">
           {siteConfig.tagline.replace(/\.$/, '')}

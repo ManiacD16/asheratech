@@ -30,7 +30,8 @@
   gap: var(--space-xl);
   align-items: center;
   padding: clamp(36px, 5.6vw, 92px) clamp(24px, 5vw, 84px);
-  background: var(--color-ink);
+  background: var(--metal-surface);
+  background-color: var(--metal-base);
   color: var(--color-paper);
 }
 

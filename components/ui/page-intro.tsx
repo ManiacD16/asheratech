@@ -1,6 +1,7 @@
 import Image from 'next/image';
 import { Container } from '@/components/ui/container';
 import { Reveal } from '@/components/motion/reveal';
+import { LiquidMetal } from '@/components/motion/liquid-metal';
 
 export function PageIntro({
   eyebrow,
@@ -18,8 +19,9 @@ export function PageIntro({
   return (
     <section
       data-chapter="Overview"
-      className="dark relative overflow-hidden bg-background pb-16 pt-32 md:pb-20 md:pt-40 lg:flex lg:min-h-[86svh] lg:items-end lg:pb-24"
+      className="metal dark relative overflow-hidden pb-16 pt-32 md:pb-20 md:pt-40 lg:flex lg:min-h-[86svh] lg:items-end lg:pb-24"
     >
+      <LiquidMetal />
       <Image
         src="/brand/asheraatech-mark-line.svg"
         alt=""
