@@ -17,7 +17,7 @@ function getRouteName(pathname: string) {
   if (routeNames[pathname]) return routeNames[pathname];
   if (pathname.startsWith('/work/')) return 'Case study';
   if (pathname.startsWith('/insights/')) return 'Field note';
-  return 'Asheraatech';
+  return 'Asheraa Tech';
 }
 
 /**

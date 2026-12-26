@@ -3,7 +3,6 @@ import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
 import { insights } from '@/data/insights';
 import { createMetadata } from '@/lib/metadata';
-import { formatDate } from '@/lib/utils';
 import { Container } from '@/components/ui/container';
 import { PageIntro } from '@/components/ui/page-intro';
 import { Reveal } from '@/components/motion/reveal';
@@ -64,8 +63,6 @@ export default function InsightsPage() {
                       {insight.excerpt}
                     </p>
                     <div className="mt-8 flex flex-wrap items-center gap-3 text-[10px] font-semibold uppercase tracking-[0.12em] text-muted">
-                      <span>{formatDate(insight.date)}</span>
-                      <span className="h-1 w-1 rounded-full bg-accent" />
                       <span>{insight.readTime}</span>
                     </div>
                   </div>

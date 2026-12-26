@@ -1,6 +1,6 @@
 export const siteConfig = {
-  name: 'Asheraatech',
-  legalName: 'Asheraatech',
+  name: 'Asheraa Tech',
+  legalName: 'Asheraa Tech',
   url: process.env.NEXT_PUBLIC_SITE_URL || 'https://asheraatech.com',
   email: 'contact@asheraatech.com',
   description:

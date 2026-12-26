@@ -4,7 +4,6 @@ import { notFound } from 'next/navigation';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { getInsight, insights } from '@/data/insights';
 import { createMetadata } from '@/lib/metadata';
-import { formatDate } from '@/lib/utils';
 import { Container } from '@/components/ui/container';
 import { Reveal } from '@/components/motion/reveal';
 import { FinalCta } from '@/components/sections/final-cta';
@@ -46,7 +45,7 @@ export default async function InsightPage({
     headline: insight.title,
     description: insight.excerpt,
     datePublished: insight.date,
-    author: { '@type': 'Organization', name: 'Asheraatech' },
+    author: { '@type': 'Organization', name: 'Asheraa Tech' },
   };
 
   return (
@@ -73,8 +72,6 @@ export default async function InsightPage({
                 <div className="flex flex-wrap items-center gap-3 text-xs font-semibold uppercase tracking-[0.15em] text-muted">
                   <span>{insight.category}</span>
                   <span className="h-1 w-1 rounded-full bg-accent" />
-                  <span>{formatDate(insight.date)}</span>
-                  <span>/</span>
                   <span>{insight.readTime}</span>
                 </div>
                 <h1 className="mt-6 max-w-[15ch] text-[clamp(3.6rem,8vw,8rem)] font-semibold leading-[0.89] tracking-[-0.07em] text-foreground">

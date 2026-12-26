@@ -6,7 +6,7 @@ import { PageIntro } from '@/components/ui/page-intro';
 export const metadata: Metadata = createMetadata({
   title: 'Privacy Policy',
   description:
-    'How Asheraatech handles information submitted through this website.',
+    'How Asheraa Tech handles information submitted through this website.',
   path: '/privacy',
 });
 
@@ -16,7 +16,7 @@ export default function PrivacyPage() {
       <PageIntro
         eyebrow="Privacy"
         title="A straightforward approach to website information."
-        description="This page explains the basic information collected through the Asheraatech portfolio and project inquiry form."
+        description="This page explains the basic information collected through the Asheraa Tech portfolio and project inquiry form."
       />
       <section data-chapter="Policy" className="py-14 md:py-18">
         <Container>

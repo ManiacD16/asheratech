@@ -59,7 +59,7 @@ export function Logo({
               inverse ? 'text-white' : 'text-foreground',
             )}
           >
-            Asheraatech
+            Asheraa Tech
           </span>
           <span
             className={cn(

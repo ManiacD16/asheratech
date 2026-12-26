@@ -6,12 +6,11 @@ import { PageIntro } from '@/components/ui/page-intro';
 import { ProjectCard } from '@/components/project/project-card';
 import { FinalCta } from '@/components/sections/final-cta';
 import { PortfolioShowcase } from '@/components/portfolio/portfolio-showcase';
-import { portfolio, portfolioCount } from '@/data/portfolio';
 
 export const metadata: Metadata = createMetadata({
   title: 'Selected Work',
   description:
-    'Live products designed and engineered by Asheraatech across mobile, healthcare, social commerce, fintech, insurtech, mobility, blockchain and Web3.',
+    'Products designed and engineered by Asheraa Tech across blockchain and Web3, mobile, healthcare, social commerce, fintech, insurtech and mobility.',
   path: '/work',
 });
 
@@ -26,7 +25,7 @@ export default function WorkPage() {
             <span className="text-gradient">decisions that matter.</span>
           </>
         }
-        description={`${portfolioCount} live products across ${portfolio.length} sectors, from Google Play apps to crypto exchanges, showing how we turn complex ideas into products people use.`}
+        description="Products across eight sectors, from Google Play apps to crypto exchanges, showing how we turn complex ideas into products people use."
         aside={
           <p className="text-xs font-semibold uppercase tracking-[0.15em] text-muted">
             Strategy · Experience · Engineering

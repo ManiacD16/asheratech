@@ -205,8 +205,8 @@
 .entry {
   display: grid;
   grid-template-columns:
-    minmax(28px, 0.085fr) minmax(0, 0.26fr) minmax(0, 0.335fr)
-    minmax(0, 0.2fr) minmax(0, 0.12fr);
+    minmax(28px, 0.085fr) minmax(0, 0.595fr) minmax(0, 0.2fr)
+    minmax(0, 0.12fr);
   column-gap: var(--space-m);
 }
 
@@ -235,23 +235,15 @@
   font-variant-numeric: tabular-nums;
 }
 
-.entryDate {
-  font-family: var(--font-serif);
-  font-size: var(--text-title);
-  line-height: 1;
-  letter-spacing: -0.015em;
-  white-space: nowrap;
-  transition: transform var(--duration-slow) var(--ease-out);
-}
-
-.entry:hover .entryDate,
-.entry:focus-visible .entryDate {
-  transform: translateX(10px);
-}
-
 .entryBody {
   display: grid;
   gap: 6px;
+  transition: transform var(--duration-slow) var(--ease-out);
+}
+
+.entry:hover .entryBody,
+.entry:focus-visible .entryBody {
+  transform: translateX(10px);
 }
 
 .entryTitle {
@@ -341,8 +333,7 @@
   }
 
   .entryTopic {
-    grid-column: 1 / -1;
-    order: 4;
+    order: 1;
     padding-top: 0;
     color: var(--color-muted-on-light);
     font-size: var(--text-small);

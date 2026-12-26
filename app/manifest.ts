@@ -2,8 +2,8 @@ import type { MetadataRoute } from 'next';
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: 'Asheraatech - Digital Product & Engineering Agency',
-    short_name: 'Asheraatech',
+    name: 'Asheraa Tech - Digital Product & Engineering Agency',
+    short_name: 'Asheraa Tech',
     description: 'Compile complexity into progress.',
     start_url: '/',
     display: 'standalone',

@@ -16,7 +16,7 @@ import { LiquidMetal } from '@/components/motion/liquid-metal';
 export const metadata: Metadata = createMetadata({
   title: 'About',
   description:
-    'Meet the thinking behind Asheraatech: a senior, product-minded digital agency built to make complex systems clear and useful.',
+    'Meet the thinking behind Asheraa Tech: a senior, product-minded digital agency built to make complex systems clear and useful.',
   path: '/about',
 });
 
@@ -45,7 +45,8 @@ export default function AboutPage() {
   return (
     <>
       <PageIntro
-        eyebrow="About Asheraatech"
+        align="top"
+        eyebrow="About Asheraa Tech"
         title={
           <>
             Less theatre. More{' '}
@@ -96,7 +97,7 @@ export default function AboutPage() {
                   </p>
 
                   <p>
-                    Asheraatech brings strategy, experience and engineering into
+                    Asheraa Tech brings strategy, experience and engineering into
                     one conversation. That creates tighter feedback loops, fewer
                     handoff gaps and a clearer relationship between what users
                     need, what the business values and what the system must do.

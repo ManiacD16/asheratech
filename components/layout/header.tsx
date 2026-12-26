@@ -131,12 +131,12 @@ export function Header() {
         <Link
           href="/"
           className={cn(styles.glass, styles.brand)}
-          aria-label={`${siteConfig.name} home`}
+          aria-label="Asheraa Tech home"
           onPointerMove={glint}
         >
           <LogoMark priority className={styles.brandMark} />
           <span className={styles.brandText} aria-hidden="true">
-            <span className={styles.brandName}>{siteConfig.name}</span>
+            <span className={styles.brandName}>Asheraa Tech</span>
             <span className={styles.brandTag}>Legacy into innovation</span>
           </span>
         </Link>

@@ -21,7 +21,7 @@ const RibbonScene = dynamic(
   { ssr: false },
 );
 
-const TITLE = 'Asheraatech';
+const TITLE = 'Asheraa Tech';
 const ECHOES = [0.3, 0.55, 0.8];
 
 export function Hero() {

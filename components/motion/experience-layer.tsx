@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 import {
   AnimatePresence,
   motion,
@@ -118,15 +118,12 @@ function ScrollChapterIndicator() {
   );
 }
 
+/** A small azure diamond that rides on the pointer (fine pointers only). */
 function CursorFollower() {
   const x = useMotionValue(-100);
   const y = useMotionValue(-100);
-  const springX = useSpring(x, { stiffness: 500, damping: 38, mass: 0.2 });
-  const springY = useSpring(y, { stiffness: 500, damping: 38, mass: 0.2 });
   const [enabled, setEnabled] = useState(false);
-  const [label, setLabel] = useState('');
   const [pressed, setPressed] = useState(false);
-  const labelRef = useRef('');
 
   useEffect(() => {
     const finePointer = window.matchMedia('(pointer: fine)').matches;
@@ -139,15 +136,6 @@ function CursorFollower() {
     const move = (event: PointerEvent) => {
       x.set(event.clientX);
       y.set(event.clientY);
-      const target =
-        event.target instanceof Element
-          ? event.target.closest<HTMLElement>('[data-cursor]')
-          : null;
-      const nextLabel = target?.dataset.cursor ?? '';
-      if (nextLabel !== labelRef.current) {
-        labelRef.current = nextLabel;
-        setLabel(nextLabel);
-      }
     };
     const down = () => setPressed(true);
     const up = () => setPressed(false);
@@ -155,7 +143,6 @@ function CursorFollower() {
       x.set(-100);
       y.set(-100);
       setPressed(false);
-      setLabel('');
     };
 
     window.addEventListener('pointermove', move, { passive: true });
@@ -173,45 +160,10 @@ function CursorFollower() {
   if (!enabled) return null;
 
   return (
-    <>
-      <motion.div
-        aria-hidden="true"
-        className="pointer-events-none fixed left-0 top-0 z-[110] h-2 w-2 -translate-x-1/2 -translate-y-1/2 rotate-45 bg-azure"
-        style={{ x, y, scale: pressed ? 0.55 : 1 }}
-      />
-      <motion.div
-        aria-hidden="true"
-        className="pointer-events-none fixed left-0 top-0 z-[109] flex -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-foreground/25 bg-background/5 text-[9px] font-semibold uppercase tracking-[0.16em] text-foreground backdrop-blur-sm"
-        style={{ x: springX, y: springY }}
-        animate={{
-          width: label ? 76 : 34,
-          height: label ? 76 : 34,
-          scale: pressed ? 0.9 : 1,
-          backgroundColor: label
-            ? 'hsl(var(--accent))'
-            : 'hsl(var(--background) / 0.05)',
-          color: label
-            ? 'hsl(var(--accent-foreground))'
-            : 'hsl(var(--foreground))',
-          borderColor: label
-            ? 'hsl(var(--accent))'
-            : 'hsl(var(--foreground) / 0.25)',
-        }}
-        transition={{ type: 'spring', stiffness: 360, damping: 26 }}
-      >
-        <AnimatePresence mode="wait">
-          {label && (
-            <motion.span
-              key={label}
-              initial={{ opacity: 0, scale: 0.8 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.8 }}
-            >
-              {label}
-            </motion.span>
-          )}
-        </AnimatePresence>
-      </motion.div>
-    </>
+    <motion.div
+      aria-hidden="true"
+      className="pointer-events-none fixed left-0 top-0 z-[110] h-2 w-2 -translate-x-1/2 -translate-y-1/2 rotate-45 bg-azure"
+      style={{ x, y, scale: pressed ? 0.55 : 1 }}
+    />
   );
 }

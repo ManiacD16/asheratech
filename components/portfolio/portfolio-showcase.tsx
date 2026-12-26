@@ -17,7 +17,6 @@ import {
 import {
   featuredCategory,
   portfolio,
-  portfolioCount,
   type PortfolioCategory,
 } from '@/data/portfolio';
 import { DisplayTitle } from '@/components/motion/display-title';
@@ -286,14 +285,6 @@ function Chapter({
           </motion.p>
         </div>
         <motion.span
-          className={styles.chapterCount}
-          variants={fadeVariants}
-          custom={0.35}
-        >
-          {pad(category.products)} live{' '}
-          {category.products === 1 ? 'product' : 'products'}
-        </motion.span>
-        <motion.span
           className={styles.chapterRule}
           aria-hidden="true"
           variants={ruleVariants}
@@ -335,10 +326,6 @@ function Chapter({
             variants={fadeVariants}
             custom={0.42}
           >
-            <div>
-              <dt>Live products</dt>
-              <dd className={styles.factNumber}>{pad(category.products)}</dd>
-            </div>
             <div>
               <dt>Platforms</dt>
               <dd>{category.platforms}</dd>
@@ -392,7 +379,6 @@ function SectorIndex({
         <span>No.</span>
         <span>Sector</span>
         <span>What we build</span>
-        <span>Products</span>
       </div>
       <ul className={styles.indexList}>
         {categories.map((category, index) => (
@@ -424,7 +410,6 @@ function SectorIndex({
             <span className={styles.rowBuilds}>
               {category.builds.slice(0, 3).join(' · ')}
             </span>
-            <span className={styles.rowCount}>{pad(category.products)}</span>
           </motion.li>
         ))}
       </ul>
@@ -532,11 +517,10 @@ export function PortfolioShowcase() {
   };
 
   const chips = [
-    { id: 'all', label: 'All sectors', count: portfolioCount, featured: false },
+    { id: 'all', label: 'All sectors', featured: false },
     ...portfolio.map((category) => ({
       id: category.id,
       label: category.short,
-      count: category.products,
       featured: Boolean(category.featured),
     })),
   ];
@@ -567,16 +551,18 @@ export function PortfolioShowcase() {
           </p>
           <dl className={styles.stats}>
             <div>
-              <dt>Live products</dt>
-              <dd>{pad(portfolioCount)}</dd>
-            </div>
-            <div className={styles.statFeatured}>
-              <dt>Blockchain &amp; Web3</dt>
-              <dd>{pad(featuredCategory?.products ?? 0)}</dd>
-            </div>
-            <div>
               <dt>Sectors</dt>
               <dd>{pad(portfolio.length)}</dd>
+            </div>
+            <div className={styles.statFeatured}>
+              <dt>Core specialism</dt>
+              <dd className={styles.statWords}>
+                {featuredCategory?.short ?? 'Blockchain & Web3'}
+              </dd>
+            </div>
+            <div>
+              <dt>Platforms</dt>
+              <dd className={styles.statWords}>Web · Mobile · Web3</dd>
             </div>
           </dl>
         </div>
@@ -620,7 +606,6 @@ export function PortfolioShowcase() {
                     <span className={styles.chipMark} aria-hidden="true" />
                   )}
                   <span className={styles.chipLabel}>{chip.label}</span>
-                  <span className={styles.chipCount}>{pad(chip.count)}</span>
                 </button>
               );
             })}

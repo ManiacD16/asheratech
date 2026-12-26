@@ -13,8 +13,8 @@ import '@/app/globals.css';
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
   title: {
-    default: 'Asheraatech - Digital Product & Engineering Agency',
-    template: '%s | Asheraatech',
+    default: 'Asheraa Tech - Digital Product & Engineering Agency',
+    template: '%s | Asheraa Tech',
   },
   description: siteConfig.description,
   applicationName: siteConfig.name,
@@ -33,7 +33,7 @@ export const metadata: Metadata = {
   publisher: siteConfig.name,
   alternates: { canonical: '/' },
   openGraph: {
-    title: 'Asheraatech - Compile complexity into progress.',
+    title: 'Asheraa Tech - Compile complexity into progress.',
     description: siteConfig.description,
     url: siteConfig.url,
     siteName: siteConfig.name,
@@ -43,7 +43,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Asheraatech - Compile complexity into progress.',
+    title: 'Asheraa Tech - Compile complexity into progress.',
     description: siteConfig.description,
     images: ['/opengraph-image'],
   },

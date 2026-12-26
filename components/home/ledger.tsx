@@ -5,13 +5,6 @@ import { DrawLines } from '@/components/home/draw-lines';
 import { LiquidMetal } from '@/components/motion/liquid-metal';
 import styles from '@/components/home/ledger.module.css';
 
-const dateFormat = new Intl.DateTimeFormat('en-GB', {
-  day: '2-digit',
-  month: 'short',
-  year: 'numeric',
-  timeZone: 'UTC',
-});
-
 function minutes(readTime: string) {
   return Number.parseInt(readTime, 10) || 0;
 }
@@ -96,7 +89,6 @@ export function Ledger() {
 
           <div className={styles.columns} aria-hidden="true">
             <span />
-            <span>Date</span>
             <span>Note</span>
             <span>Topic</span>
             <span className={styles.end}>Read</span>
@@ -113,9 +105,6 @@ export function Ledger() {
                   <span className={styles.entryIndex}>
                     {String(index + 1).padStart(2, '0')}
                   </span>
-                  <time dateTime={insight.date} className={styles.entryDate}>
-                    {dateFormat.format(new Date(insight.date))}
-                  </time>
                   <span className={styles.entryBody}>
                     <span className={styles.entryTitle}>{insight.title}</span>
                     <span className={styles.entryExcerpt}>

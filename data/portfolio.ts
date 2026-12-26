@@ -19,8 +19,6 @@ export type PortfolioCategory = {
   /** Kinds of product delivered in this sector. */
   builds: string[];
   platforms: string;
-  /** Live products delivered in this sector. */
-  products: number;
   images: PortfolioImage[];
   /** Core specialism: shown first, on the ink surface. */
   featured?: boolean;
@@ -51,7 +49,6 @@ export const portfolio: PortfolioCategory[] = [
       'Web3 skills & credential platforms',
     ],
     platforms: 'Web · Smart contracts · Telegram',
-    products: 8,
     featured: true,
     images: [
       img(
@@ -105,7 +102,6 @@ export const portfolio: PortfolioCategory[] = [
       'In-app payments',
     ],
     platforms: 'Android · Google Play',
-    products: 4,
     images: [
       img(
         'mobile-1',
@@ -142,7 +138,6 @@ export const portfolio: PortfolioCategory[] = [
       'Admin & verification panels',
     ],
     platforms: 'Web platforms & admin panels',
-    products: 3,
     images: [
       img(
         'healthcare-1',
@@ -175,7 +170,6 @@ export const portfolio: PortfolioCategory[] = [
       'Order tracking & accounts',
     ],
     platforms: 'Web platforms',
-    products: 2,
     images: [
       img(
         'social-commerce-1',
@@ -204,7 +198,6 @@ export const portfolio: PortfolioCategory[] = [
       'KYC & transaction processing',
     ],
     platforms: 'Web platforms & payment gateways',
-    products: 3,
     images: [
       img(
         'fintech-1',
@@ -234,7 +227,6 @@ export const portfolio: PortfolioCategory[] = [
       'Lead capture',
     ],
     platforms: 'Web platform',
-    products: 1,
     images: [
       img(
         'insurtech-1',
@@ -256,7 +248,6 @@ export const portfolio: PortfolioCategory[] = [
       'Fleet listings',
     ],
     platforms: 'White-label web platform',
-    products: 1,
     images: [
       img(
         'mobility-1',
@@ -278,7 +269,6 @@ export const portfolio: PortfolioCategory[] = [
       'Brand presentation',
     ],
     platforms: 'Static website',
-    products: 1,
     images: [
       img(
         'corporate-1',
@@ -287,11 +277,6 @@ export const portfolio: PortfolioCategory[] = [
     ],
   },
 ];
-
-export const portfolioCount = portfolio.reduce(
-  (sum, category) => sum + category.products,
-  0,
-);
 
 /** The featured (blockchain) category. */
 export const featuredCategory = portfolio.find((category) => category.featured);

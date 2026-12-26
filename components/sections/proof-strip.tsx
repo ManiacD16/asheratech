@@ -5,7 +5,7 @@ export function ProofStrip() {
   return (
     <section
       data-chapter="Disciplines"
-      aria-label="Asheraatech disciplines"
+      aria-label="Asheraa Tech disciplines"
       className="border-y border-border bg-surface/55 py-5"
     >
       <div className="marquee-mask overflow-hidden">

@@ -1,21 +1,13 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import {
-  portfolioCount,
-  portfolioHighlights,
-  type PortfolioCategory,
-} from '@/data/portfolio';
+import { portfolioHighlights, type PortfolioCategory } from '@/data/portfolio';
 import { DisplayTitle } from '@/components/motion/display-title';
 import { LiquidMetal } from '@/components/motion/liquid-metal';
 import { cn } from '@/lib/utils';
 import styles from '@/components/home/featured.module.css';
 
-function productMeta(category: PortfolioCategory) {
-  const count = String(category.products).padStart(2, '0');
-  return [
-    `${count} live ${category.products === 1 ? 'product' : 'products'}`,
-    category.platforms,
-  ];
+function sectorMeta(category: PortfolioCategory) {
+  return [category.platforms];
 }
 
 function Meta({ items }: { items: string[] }) {
@@ -99,10 +91,6 @@ export function Featured() {
             built from first idea to production.
           </p>
           <div className={styles.count}>
-            <span className={styles.countValue}>
-              {String(portfolioCount).padStart(2, '0')}
-            </span>
-            <span className={styles.countLabel}>live products on file</span>
             <Link href="/work#portfolio" className={styles.enter}>
               <span>See all work</span>
               <svg
@@ -127,7 +115,7 @@ export function Featured() {
           big
           href={`/work#${lead.id}`}
           title={lead.title}
-          meta={productMeta(lead)}
+          meta={sectorMeta(lead)}
           src={lead.images[0].src}
           alt={lead.images[0].alt}
         />
@@ -136,7 +124,7 @@ export function Featured() {
             key={category.id}
             href={`/work#${category.id}`}
             title={category.title}
-            meta={productMeta(category)}
+            meta={sectorMeta(category)}
             src={category.images[0].src}
             alt={category.images[0].alt}
           />

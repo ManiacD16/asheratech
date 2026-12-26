@@ -563,11 +563,13 @@ html.is-loading body {
   isolation: isolate;
 }
 
+/* The hover layer sits behind the panel's content (z-index -1 inside the
+   isolated panel), so it tints the surface without fading the text. */
 .surface-depth::before {
   content: '';
   position: absolute;
   inset: 0;
-  z-index: 0;
+  z-index: -1;
   pointer-events: none;
   border-radius: inherit;
   background:
@@ -584,6 +586,16 @@ html.is-loading body {
 .surface-depth:hover::before,
 .surface-depth:focus-within::before {
   opacity: 1;
+}
+
+/* On metallic panels a pale card wash would bleach the dark surface; use a
+   cyan glow instead. */
+.metal.surface-depth::before {
+  background: radial-gradient(
+    640px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+    rgb(var(--accent-rgb) / 0.16),
+    transparent 46%
+  );
 }
 
 .scanline {
